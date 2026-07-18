@@ -1,0 +1,7 @@
+Modell,Accuracy,Macro-F1
+Logistic Regression,1.0000,1.0000
+SVM (RBF),1.0000,1.0000
+Random Forest,1.0000,1.0000
+K-Nearest Neighbors,1.0000,1.0000
+LightGBM,1.0000,1.0000
+MLP (Neural Net),1.0000,1.0000

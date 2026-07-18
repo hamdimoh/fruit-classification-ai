@@ -1,0 +1,28 @@
+# --- Python Basics ---
+__pycache__/
+*.pyc
+
+# --- Virtuelle Umgebungen ---
+venv/
+env/
+.env
+
+# --- Daten (WICHTIG: Bilder nicht hochladen) ---
+data/
+test/
+
+
+
+# --- Jupyter Notebook Müll ---
+.ipynb_checkpoints
+
+# --- Ergebnisse & Logs ---
+ergebnisse.txt
+
+# --- System-Dateien (Mac/Windows) ---
+.DS_Store
+Thumbs.db
+
+# --- IDE Einstellungen (Optional) ---
+.vscode/
+.idea/

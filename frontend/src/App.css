@@ -1,0 +1,303 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+/* --- 1. DAS GRUNDGERÜST (Alles mittig) --- */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0f172a; /* Dunkelblau */
+  color: white;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh; /* Volle Höhe */
+  display: flex;
+  justify-content: center; /* Horizontal mittig */
+  align-items: center;     /* Vertikal mittig */
+}
+
+/* Der Haupt-Kasten (Die "Karte") */
+.dashboard {
+  background: #1e293b;
+  width: 90%;
+  max-width: 1000px; /* Nicht zu breit */
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  border: 1px solid #334155;
+  text-align: center; /* Text zentrieren */
+}
+
+h1 {
+  margin-top: 0;
+  margin-bottom: 30px;
+  font-weight: 800;
+  font-size: 2rem;
+  background: linear-gradient(to right, #3b82f6, #10b981);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --- 2. DER UPLOAD BEREICH (Startseite) --- */
+.upload-section {
+  display: flex;
+  flex-direction: column; /* Untereinander */
+  align-items: center;    /* Mittig */
+  gap: 20px;              /* Abstand zwischen Box und Button */
+}
+
+.upload-container {
+  width: 100%;
+  max-width: 500px; /* Box nicht zu riesig */
+  height: 250px;
+  border: 3px dashed #475569;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center; /* Inhalt mittig */
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+.upload-container:hover {
+  border-color: #3b82f6;
+  background: #1e293b;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #94a3b8;
+}
+
+.preview-img-small {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Bild füllt Box schön aus */
+}
+
+/* Der Start-Button */
+.btn {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  width: 100%;
+  max-width: 500px; /* Genauso breit wie Box */
+}
+
+.btn:hover { background: #2563eb; transform: translateY(-2px); }
+.btn:disabled { background: #475569; cursor: not-allowed; transform: none; }
+.btn-secondary { background: #475569; margin-top: 20px; }
+
+
+/* --- 3. DIE ERGEBNIS ANSICHT (Zweispalten) --- */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Links Bild, Rechts Daten */
+  gap: 40px;
+  text-align: left; /* Hier Text linksbündig */
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.image-section img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  border: 2px solid #3b82f6;
+}
+
+/* --- 4. BALKEN & DROPDOWN --- */
+.results-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.model-box {
+  background: #0f172a;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+}
+
+.model-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 10px;
+}
+
+.model-select {
+  background: #1e293b;
+  color: white;
+  border: 1px solid #3b82f6;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.label-text { width: 120px; text-align: right; padding-right: 10px; color: #cbd5e1; }
+.bar-container { flex-grow: 1; background: #334155; height: 10px; border-radius: 5px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 5px; transition: width 0.6s ease-out; }
+.percent-text { width: 50px; text-align: right; font-weight: bold; }
+
+.badge { padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; background: #64748b; margin-left: 10px;}
+.badge-ai { background: #10b981; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Handy: Alles untereinander */
+@media (max-width: 800px) {
+  .content-grid { grid-template-columns: 1fr; }
+}
+/* --- PROFI INFO BUTTON --- */
+.info-btn {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px; /* Pillenform */
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 100; /* Immer ganz oben */
+  font-family: 'Inter', sans-serif;
+}
+
+.info-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #3b82f6;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); /* Blaues Leuchten */
+  transform: translateY(-2px);
+}
+
+/* --- DAS MODAL (OVERLAY) --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85); /* Dunkler Hintergrund */
+  backdrop-filter: blur(8px);       /* Blur Effekt */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+  background: #1e293b;
+  width: 90%;
+  max-width: 800px;
+  max-height: 85vh; /* Nicht höher als Bildschirm */
+  overflow-y: auto; /* Scrollen wenn zu viel Text */
+  border-radius: 20px;
+  border: 1px solid #334155;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.7);
+  position: relative;
+  animation: slideUp 0.4s ease-out;
+  color: #e2e8f0;
+  text-align: left;
+}
+
+/* Header im Modal */
+.modal-header {
+  padding: 25px 30px;
+  border-bottom: 1px solid #334155;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.5);
+  position: sticky;
+  top: 0;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  background: linear-gradient(to right, #fff, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 2rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.close-btn:hover { color: white; }
+
+/* Body im Modal */
+.modal-body {
+  padding: 30px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.info-section { margin-bottom: 30px; }
+
+.info-section h3 {
+  color: #3b82f6;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  border-left: 4px solid #3b82f6;
+  padding-left: 10px;
+}
+
+/* Grid für die Modelle */
+.model-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.model-card {
+  background: rgba(255,255,255,0.03);
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.model-card h4 { margin: 0 0 5px 0; color: #fff; }
+.model-card p { margin: 0; font-size: 0.85rem; color: #94a3b8; }
+
+/* Animationen */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* Mobile Anpassung */
+@media (max-width: 700px) {
+  .model-grid { grid-template-columns: 1fr; }
+  .info-btn { top: 20px; right: 20px; padding: 10px 15px; }
+  .info-btn span { display: none; } /* Nur Icon auf Handy */
+}
